@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>The Deep-Time Address Machine · 540 Ma Paleogeographic Globe</title>
+    <meta name="description" content="Track any modern location backward across 540 million years of real paleogeographic plate reconstructions (MERDITH2021)." />
+  </head>
+  <body>
+    <div id="app">
+      <div id="canvas-host" aria-label="Interactive 3D paleogeographic globe"></div>
+
+      <header class="top-bar">
+        <div class="brand">
+          <div class="brand-title">The Deep-Time Address Machine</div>
+          <div class="brand-sub">540 Ma Plate Reconstructions · MERDITH2021</div>
+        </div>
+
+        <form id="search-form" class="search-form" autocomplete="off">
+          <input id="search-input" type="search" placeholder="Search any place on Earth…" aria-label="Search place name" />
+          <button type="submit" id="search-btn">Locate</button>
+        </form>
+
+        <div class="presets-row" id="presets-row" role="group" aria-label="Instant offline presets"></div>
+
+        <div class="toggles-row">
+          <button type="button" id="btn-camera-lock" class="toggle-btn active" aria-pressed="true" title="Lock camera onto your tracked location as continents drift">
+            <span class="dot"></span> Ride Hometown
+          </button>
+          <button type="button" id="btn-boundaries" class="toggle-btn active" aria-pressed="true" title="Toggle glowing tectonic plate boundaries">
+            <span class="dot cyan"></span> Plate Boundaries
+          </button>
+        </div>
+      </header>
+
+      <div id="search-status" class="search-status hidden" role="status" aria-live="polite"></div>
+
+      <aside class="info-card" id="info-card" aria-label="Right Here, Back Then">
+        <div class="card-header">
+          <div>
+            <div class="card-eyebrow">RIGHT HERE, BACK THEN</div>
+            <h1 class="card-place" id="card-place">Niles, Michigan</h1>
+          </div>
+          <button type="button" id="btn-card-collapse" class="card-collapse-btn" aria-label="Toggle details">▾</button>
+        </div>
+
+        <div class="card-age-row">
+          <span class="age-big" id="card-age">0 Ma</span>
+          <span class="era-pill" id="card-era">Quaternary</span>
+        </div>
+
+        <div class="interp-badge" id="card-interp">Exact Keyframe · 0 Ma</div>
+
+        <div class="card-body" id="card-body">
+          <div class="metrics-grid">
+            <div class="metric">
+              <div class="metric-label">Ancient Latitude</div>
+              <div class="metric-val" id="card-lat">41.8° N</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Ancient Longitude</div>
+              <div class="metric-val" id="card-lon">86.3° W</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Surface Setting</div>
+              <div class="metric-val" id="card-surface">Inland · Land</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Climate Band</div>
+              <div class="metric-val" id="card-climate">Temperate</div>
+            </div>
+          </div>
+
+          <div class="crust-note hidden" id="card-crust-note"></div>
+
+          <div class="era-section">
+            <div class="section-label">Global Climate &amp; World</div>
+            <p class="era-summary" id="card-world"></p>
+          </div>
+
+          <div class="era-section">
+            <div class="section-label">Notable Period Organisms <span class="source-tag">(global ICS/paleobiology, not local fossils)</span></div>
+            <ul class="organisms-list" id="card-organisms"></ul>
+          </div>
+
+          <div class="legend-row">
+            <span><i class="sw sw-sub"></i> Subduction</span>
+            <span><i class="sw sw-ridge"></i> Mid-Ocean Ridge</span>
+            <span><i class="sw sw-eq"></i> Equator 0°</span>
+          </div>
+
+          <div class="card-footer">
+            Model: <a href="https://doi.org/10.1016/j.earscirev.2020.103477" target="_blank" rel="noopener">MERDITH2021</a> (CC BY 4.0) via GPlates · Search: OSM Nominatim
+          </div>
+        </div>
+      </aside>
+
+      <footer class="timeline-dock" aria-label="Deep-time timeline scrubber">
+        <div class="timeline-controls">
+          <button type="button" id="btn-play" class="play-btn" aria-label="Play or pause timeline">▶ Play</button>
+          <button type="button" id="btn-speed" class="speed-btn" title="Playback speed">1×</button>
+          <div class="quick-jumps" id="quick-jumps">
+            <button type="button" data-ma="540">540 Ma</button>
+            <button type="button" data-ma="380">380 Ma</button>
+            <button type="button" data-ma="250">250 Ma</button>
+            <button type="button" data-ma="50">50 Ma</button>
+            <button type="button" data-ma="0">Today</button>
+          </div>
+          <div class="timeline-readout" id="timeline-readout">540 Ma → Today</div>
+        </div>
+
+        <div class="era-bands" id="era-bands" aria-hidden="true"></div>
+
+        <div class="scrubber-wrap">
+          <span class="scrub-end">540 Ma<br/><small>Cambrian</small></span>
+          <input id="time-slider" type="range" min="0" max="540" step="0.5" value="0" aria-label="Geological age in millions of years ago" />
+          <span class="scrub-end right">0 Ma<br/><small>Today</small></span>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
